@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday IBI George!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+            --accent: #ff00cc;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            transition: background 1s ease;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            width: 85%;
+            max-width: 450px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin: 0.5rem 0;
+            background: linear-gradient(to right, #ff00cc, #3333ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nickname {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 0;
+        }
+
+        .btn {
+            margin-top: 1.5rem;
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            background: #fff;
+            color: #302b63;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Responsive Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 400px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            h1 { font-size: 2.5rem; }
+            .btn { width: auto; }
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-label { font-size: 0.65rem; color: #ccc; text-transform: uppercase; }
+        .stat-value { font-size: 1rem; font-weight: bold; }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="initialView">
+            <p class="nickname">Celebrating</p>
+            <h1>IBI George</h1>
+            <p>The best female bestie a guy could ask for. Ready for March 28th?</p>
+            <button class="btn" onclick="revealSurprise()">Click for a Surprise 🎁</button>
+        </div>
+
+        <div id="surpriseView" class="hidden">
+            <h2 style="margin: 0;">🎉 Level Up!</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 20px; opacity: 0.8;">Bestie Profile: <strong>IBI George</strong></p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Friendship Status</div>
+                    <div class="stat-value">Elite Tier 💎</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Role</div>
+                    <div class="stat-value">G.O.A.T Bestie</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Vibe Check</div>
+                    <div class="stat-value">100% Aura</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Mission</div>
+                    <div class="stat-value">Happy Birthday!</div>
+                </div>
+            </div>
+            <p style="margin-top: 25px; font-style: italic; font-size: 0.85rem; opacity: 0.9;">
+                "To many more years of being the coolest duo!"
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function revealSurprise() {
+            // 1. Fire Confetti
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff00cc', '#3333ff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff00cc', '#3333ff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // 2. Change the UI with animations
+            document.getElementById('initialView').classList.add('hidden');
+            const surprise = document.getElementById('surpriseView');
+            surprise.classList.remove('hidden');
+            surprise.classList.add('fade-in');
+            
+            // 3. Update Background
+            document.body.style.background = "linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d)";
+        }
+    </script>
+</body>
+</html>
